@@ -3495,6 +3495,8 @@ export interface components {
         };
         Overview: {
             failed_logins_today: number;
+            /** @description PINs still on the pre-pepper scheme; each upgrades the next time it's entered (ADR-0162) */
+            legacy_pins?: number;
             lockouts_today: number;
             logins_today: number;
             mfa: {
