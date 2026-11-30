@@ -50,6 +50,8 @@ A first-party app can sign users in with its own screens instead of the hosted p
    - **Google, Apple or Microsoft:** sign in with the provider's native SDK, setting its nonce to `provider_nonce`, and post the ID token to `/social`.
 4. On `mfa_required` it asks for the second factor and posts it to `/mfa`. When the answer says `passkey: true`, it can instead call `/mfa/passkey/begin` and post the assertion to `/mfa`.
 5. On `terms_required` it shows the listed documents and posts `/terms` (see [Tenant policies](tenant-policies.md#terms-and-privacy-policy)).
+
+**A web app on its own domain:** register it as a **public** client with headless login on and your page's `/callback` as a redirect URI. Gatekeeper then lets that origin read the headless answers. Password, code and second-factor steps work from the page. Passkeys don't: a passkey belongs to Gatekeeper's domain, so a page on another domain can't use it. Offer the hosted sign-in for passkeys.
 6. On `complete` it exchanges `code` at `/oauth2/token` with the verifier. Everything after that (refresh, DPoP, logout) is as for the redirect.
 
 The TypeScript SDK runs those steps for you:

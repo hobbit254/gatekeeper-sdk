@@ -2628,9 +2628,12 @@ type OrgTenantRoleLimits struct {
 // Overview defines model for Overview.
 type Overview struct {
 	FailedLoginsToday int `json:"failed_logins_today"`
-	LockoutsToday     int `json:"lockouts_today"`
-	LoginsToday       int `json:"logins_today"`
-	Mfa               struct {
+
+	// LegacyPins PINs still on the pre-pepper scheme; each upgrades the next time it's entered (ADR-0162)
+	LegacyPins    *int `json:"legacy_pins,omitempty"`
+	LockoutsToday int  `json:"lockouts_today"`
+	LoginsToday   int  `json:"logins_today"`
+	Mfa           struct {
 		Enrolled *int `json:"enrolled,omitempty"`
 		Users    *int `json:"users,omitempty"`
 	} `json:"mfa"`
